@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HINOE</title>
-<meta name="description" content="HINOE — REI · RIN">
+<meta name="description" content="HINOE">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,9 +130,9 @@
       <div class="cap"><div class="nm">REI</div><div class="gn">レイ</div></div>
     </button>
     <button class="singer-card" id="card-rin" data-s="rin" aria-expanded="false">
-      <div class="zoom"><img src="img/rin_profile.jpg" alt="RIN"></div>
+      <div class="zoom"><img id="rinImg" src="img/rin_teaser.jpg" alt=""></div>
       <span class="more">+</span>
-      <div class="cap"><div class="nm">RIN<span>.</span></div><div class="gn">リン</div></div>
+      <div class="cap"><div class="nm" id="rinNm">???</div><div class="gn" id="rinGn">COMING SOON</div></div>
     </button>
   </div>
 </section>
@@ -157,7 +157,7 @@
 <!-- RIN 패널 -->
 <div class="panel" id="panel-rin"><div class="inner"><div class="wrap">
   <div class="intro item">
-    <div class="kana">RIN</div>
+    <div class="kana" id="rinKana">???</div>
     <p class="lead" data-t="rin_lead"></p>
     <div class="debut" id="debut"></div>
   </div>
@@ -257,10 +257,17 @@ function rin() {
   const now = new Date();
   const out = RIN.map(r => ({ ...r, t: at(r.date), open: now >= at(r.date) && !!r.title }));
   const next = out.find(r => r.t > now);
-  const key = out.map(r => (r.open ? 1 : 0) + (r.t > now ? 'f' : 'p')).join('');
+  const db0 = out.find(r => r.debut), shown = now >= db0.t;
+  const key = (shown ? 'S' : 'H') + out.map(r => (r.open ? 1 : 0) + (r.t > now ? 'f' : 'p')).join('');
   if (key !== rin.key) {
     rin.key = key;
-    const tx = T[L], db = out.find(r => r.debut);
+    const tx = T[L], db = db0;
+    // 데뷔 시각 전에는 RIN 사진·이름을 가림
+    const img = document.getElementById('rinImg');
+    img.src = shown ? 'img/rin_profile.jpg' : 'img/rin_teaser.jpg'; img.alt = shown ? 'RIN' : '';
+    document.getElementById('rinNm').innerHTML = shown ? 'RIN<span>.</span>' : '???';
+    document.getElementById('rinGn').textContent = shown ? 'リン' : tx.soon;
+    document.getElementById('rinKana').textContent = shown ? 'RIN' : '???';
     document.getElementById('debut').innerHTML = `<div class="d">${md(db.date)}</div><div class="x">${db.open ? tx.debut_single : 'DEBUT'}<br><b>${db.open ? db.title : tx.soon}</b></div>`;
     const opened = out.filter(r => r.open);
     document.getElementById('rinSongsLabel').style.display = opened.length ? '' : 'none';
