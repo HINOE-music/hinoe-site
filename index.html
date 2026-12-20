@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HINOE</title>
+<meta name="description" content="HINOE — REI · RIN">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root { --ease: cubic-bezier(.22,.8,.3,1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #07070b; color: #eee; font-family: "Noto Sans KR", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* 확대 효과: 마우스를 올리면 살짝 커지고, 내리면 원래대로 */
+  .zoom { overflow: hidden; }
+  .zoom img { transition: transform .6s var(--ease), filter .6s var(--ease); transform: scale(1); }
+  .zoom:hover img, .zoom:active img, .zoom.touch img { transform: scale(1.06); }
+
+  /* 상단 */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: linear-gradient(#07070bcc, #07070b00); }
+  header .brand { display: flex; align-items: center; gap: 10px; font-family: "Cormorant Garamond", serif; font-size: 22px; letter-spacing: .2em; }
+  header .brand img { width: 34px; height: 34px; border-radius: 50%; }
+  header nav { display: flex; gap: 22px; font-size: 13px; letter-spacing: .25em; }
+  header nav a { opacity: .7; transition: opacity .3s; }
+  header nav a:hover { opacity: 1; }
+
+  .hero { height: 70vh; min-height: 420px; display: grid; place-items: center; text-align: center; background: radial-gradient(ellipse at 30% 40%, #3a1d5a55, transparent 60%), radial-gradient(ellipse at 75% 60%, #7a1c2a44, transparent 55%), #07070b; }
+  .hero h1 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(56px, 12vw, 140px); letter-spacing: .25em; margin-right: -.25em; }
+  .hero p { margin-top: 8px; font-size: 13px; letter-spacing: .4em; opacity: .6; }
+  .hero .who { margin-top: 36px; display: flex; gap: 14px; justify-content: center; }
+  .hero .who a { padding: 10px 26px; border: 1px solid #ffffff33; border-radius: 999px; font-size: 13px; letter-spacing: .3em; transition: background .3s, border-color .3s; }
+  .hero .who a.r { border-color: #b98cff66; } .hero .who a.r:hover { background: #b98cff22; }
+  .hero .who a.n { border-color: #ff4d6266; } .hero .who a.n:hover { background: #ff4d6222; }
+
+  section.singer { padding: 110px 6vw 120px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  .profile { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 56px; align-items: center; }
+  .profile .photo { aspect-ratio: 4 / 5; border-radius: 18px; }
+  .profile .kana { font-size: 13px; letter-spacing: .4em; opacity: .65; }
+  .profile h2 { font-size: clamp(54px, 8vw, 96px); line-height: 1; margin: 6px 0 14px; letter-spacing: .08em; }
+  .profile .genre { display: inline-block; font-size: 12px; letter-spacing: .25em; padding: 5px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .profile .lead { font-size: 17px; max-width: 520px; opacity: .9; }
+  .profile dl { margin-top: 26px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 22px; font-size: 14px; }
+  .profile dt { opacity: .55; letter-spacing: .1em; }
+
+  h3.label { margin: 90px 0 26px; font-size: 13px; letter-spacing: .45em; opacity: .7; font-weight: 400; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px; }
+  .card { display: block; }
+  .card .art { aspect-ratio: 16 / 9; border-radius: 12px; position: relative; }
+  .card .art::after { content: "▶"; position: absolute; right: 14px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: #000a; opacity: 0; transform: translateY(6px); transition: .4s var(--ease); }
+  .card:hover .art::after { opacity: 1; transform: none; }
+  .card .meta { padding: 12px 2px 0; }
+  .card .no { font-size: 11px; letter-spacing: .3em; opacity: .55; }
+  .card .t { font-size: 18px; font-family: "Noto Serif JP", serif; }
+  .card .s { font-size: 13px; opacity: .6; }
+
+  /* REI: 밤 시티팝 */
+  #rei { background: radial-gradient(ellipse at 85% 0%, #5a2a8a40, transparent 55%), radial-gradient(ellipse at 0% 100%, #c03aa030, transparent 50%), #0b0916; }
+  #rei h2 { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; color: #f3e9ff; text-shadow: 0 0 28px #b98cff88; }
+  #rei .genre { border: 1px solid #b98cff77; color: #dcc8ff; }
+  #rei .photo { box-shadow: 0 0 60px #8a4cff33; }
+  #rei .ep { margin-top: 26px; display: inline-flex; gap: 10px; align-items: center; padding: 12px 22px; border-radius: 999px; background: linear-gradient(90deg, #7b3fe4, #c03aa0); font-size: 14px; letter-spacing: .1em; transition: filter .3s; }
+  #rei .ep:hover { filter: brightness(1.15); }
+
+  /* RIN: 새벽 J록 */
+  #rin { background: linear-gradient(180deg, #111014 0%, #17131a 60%, #1d1416 100%); }
+  #rin h2 { font-family: "Noto Sans KR", sans-serif; font-weight: 700; color: #fff; }
+  #rin h2 span { color: #ff4d62; }
+  #rin .genre { background: #ff4d62; color: #fff; }
+  #rin .photo { border-radius: 4px; outline: 1px solid #ff4d6255; outline-offset: 8px; }
+  .debut { margin-top: 30px; display: flex; gap: 16px; align-items: center; }
+  .debut .d { font-family: "Cormorant Garamond", serif; font-size: 44px; color: #ff4d62; line-height: 1; }
+  .debut .x { font-size: 14px; opacity: .85; }
+  .debut .x b { font-family: "Noto Serif JP", serif; font-size: 18px; font-weight: 600; }
+  .sched { list-style: none; border-top: 1px solid #ffffff1a; }
+  .sched li { display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; padding: 16px 4px; border-bottom: 1px solid #ffffff1a; font-size: 15px; align-items: center; }
+  .sched .date { font-family: "Cormorant Garamond", serif; font-size: 22px; color: #ff8a98; }
+  .sched .tag { font-size: 11px; letter-spacing: .2em; padding: 3px 10px; border-radius: 999px; border: 1px solid #ffffff33; opacity: .7; }
+  .sched li.next .tag { border-color: #ff4d62; color: #ff4d62; opacity: 1; }
+  .sched .hidden { opacity: .45; letter-spacing: .3em; }
+
+  .countdown { margin-top: 70px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; padding: 22px 26px; border: 1px solid #ff4d6244; border-radius: 14px; background: #ff4d620d; }
+  .countdown .k { font-size: 12px; letter-spacing: .35em; color: #ff8a98; }
+  .countdown .v { font-family: "Cormorant Garamond", serif; font-size: 34px; letter-spacing: .05em; }
+  .countdown .n { font-size: 14px; opacity: .75; }
+  .card.soon { pointer-events: none; }
+  .card.soon .no { color: #ff8a98; opacity: 1; }
+  footer { padding: 70px 6vw; text-align: center; font-size: 13px; opacity: .7; }
+  footer a.yt { display: inline-block; margin-bottom: 16px; padding: 12px 28px; border-radius: 999px; border: 1px solid #ffffff44; letter-spacing: .2em; transition: background .3s; }
+  footer a.yt:hover { background: #ffffff14; }
+
+  /* 스크롤하면 부드럽게 떠오르기 */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.on { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    header { padding: 12px 18px; } header nav { gap: 14px; }
+    .profile { grid-template-columns: 1fr; gap: 30px; }
+    .profile .photo { max-width: 340px; }
+    .sched li { grid-template-columns: 82px 1fr; } .sched .tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top"><img src="img/logo.png" alt="">HINOE</a>
+  <nav><a href="#rei">REI</a><a href="#rin">RIN</a></nav>
+</header>
+
+<div class="hero" id="top">
+  <div>
+    <h1>HINOE</h1>
+    <p>REI ・ RIN</p>
+    <div class="who"><a class="r" href="#rei">REI</a><a class="n" href="#rin">RIN</a></div>
+  </div>
+</div>
+
+<!-- REI -->
+<section class="singer" id="rei">
+  <div class="wrap">
+    <div class="profile reveal">
+      <div class="photo zoom"><img src="img/rei_profile.jpg" alt="REI"></div>
+      <div>
+        <div class="kana">レイ</div>
+        <h2>REI</h2>
+        <span class="genre">CITY POP</span>
+        <p class="lead">차가운 인상 뒤에 무언가를 숨긴 밤의 시티팝 가수. 1st EP 「Plastic Moon」은 정체를 숨긴 그녀의 하룻밤 이야기예요.</p>
+        <dl>
+          <dt>장르</dt><dd>80s Japanese City Pop</dd>
+          <dt>데뷔</dt><dd>2026.12.02 「息切れのラブレター」</dd>
+          <dt>앨범</dt><dd>1st EP 「Plastic Moon」</dd>
+        </dl>
+        <a class="ep" href="https://www.youtube.com/@HINOE-music" target="_blank" rel="noopener">▶ EP 전곡 듣기</a>
+      </div>
+    </div>
+
+    <h3 class="label reveal">1st EP 「PLASTIC MOON」</h3>
+    <div class="grid">
+      <a class="card reveal" href="https://www.youtube.com/watch?v=xgFV1BX84pc" target="_blank" rel="noopener">
+        <div class="art zoom"><img src="img/mb.jpg" alt="Midnight Bayline" loading="lazy"></div>
+        <div class="meta"><div class="no">TRACK 01</div><div class="t">Midnight Bayline</div></div>
+      </a>
+      <a class="card reveal" href="https://www.youtube.com/watch?v=fY4S4eNc0t8" target="_blank" rel="noopener">
+        <div class="art zoom"><img src="img/pm.jpg" alt="Plastic Moon" loading="lazy"></div>
+        <div class="meta"><div class="no">TRACK 02 · TITLE</div><div class="t">Plastic Moon</div></div>
+      </a>
+      <a class="card reveal" href="https://www.youtube.com/watch?v=8vXH2pFHsgU" target="_blank" rel="noopener">
+        <div class="art zoom"><img src="img/ss.jpg" alt="Slow, Slow" loading="lazy"></div>
+        <div class="meta"><div class="no">TRACK 03</div><div class="t">Slow, Slow</div></div>
+      </a>
+      <a class="card reveal" href="https://www.youtube.com/watch?v=PahIvDQ1N1k" target="_blank" rel="noopener">
+        <div class="art zoom"><img src="img/vp.jpg" alt="夜明けのヴァンパイア" loading="lazy"></div>
+        <div class="meta"><div class="no">TRACK 04</div><div class="t">夜明けのヴァンパイア</div><div class="s">새벽의 뱀파이어</div></div>
+      </a>
+      <a class="card reveal" href="https://www.youtube.com/watch?v=VrPi1rhAuqo" target="_blank" rel="noopener">
+        <div class="art zoom"><img src="img/bl.jpg" alt="Blue Line" loading="lazy"></div>
+        <div class="meta"><div class="no">TRACK 05</div><div class="t">Blue Line</div></div>
+      </a>
+    </div>
+
+    <h3 class="label reveal">DEBUT SINGLE</h3>
+    <div class="grid">
+      <a class="card reveal" href="https://www.youtube.com/watch?v=XleT3CrE77Y" target="_blank" rel="noopener">
+        <div class="art zoom"><img src="img/rei.jpg" alt="息切れのラブレター" loading="lazy"></div>
+        <div class="meta"><div class="no">2026.12.02</div><div class="t">息切れのラブレター</div><div class="s">숨 가쁜 러브레터</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- RIN -->
+<section class="singer" id="rin">
+  <div class="wrap">
+    <div class="profile reveal">
+      <div class="photo zoom"><img src="img/rin_profile.jpg" alt="RIN"></div>
+      <div>
+        <div class="kana">リン</div>
+        <h2>RIN<span>.</span></h2>
+        <span class="genre">J-ROCK</span>
+        <p class="lead">밤샘 다음 날 아침, 투덜대면서도 하루를 버티는 대학생. 새벽 감성의 J록으로 평범한 일상을 노래해요.</p>
+        <div class="debut" id="debut"></div>
+      </div>
+    </div>
+
+    <div class="countdown reveal" id="cd"></div>
+
+    <h3 class="label reveal" id="rinSongsLabel" style="display:none">SONGS</h3>
+    <div class="grid" id="rinSongs"></div>
+
+    <h3 class="label reveal">RELEASE SCHEDULE</h3>
+    <ul class="sched reveal" id="rinSched"></ul>
+  </div>
+</section>
+
+<footer>
+  <a class="yt" href="https://www.youtube.com/@HINOE-music" target="_blank" rel="noopener">YouTube @HINOE-music</a>
+  <div>© 2026 HINOE · Made with Suno</div>
+</footer>
+
+<script>
+  // 스크롤 등장 효과
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ===== RIN 공개 일정 =====
+  // 곡이 공개되는 시각(한국 시간)이 지나면 COMING SOON이 자동으로 곡 정보로 바뀝니다.
+  // 새 곡이 정해지면 title, kr, url, img만 채우면 돼요. url은 유튜브에 예약 업로드한 영상 주소.
+  const RELEASE_HOUR = 18; // 공개 시각 (24시간제, 한국 시간)
+  const RIN = [
+    { date: '2026-12-22', title: '今日の隣で', kr: '오늘의 옆에서', url: '', img: 'img/rin_kt.jpg', debut: true },
+    { date: '2026-12-24', title: '', kr: '', url: '', img: '' },
+    { date: '2026-12-26', title: '', kr: '', url: '', img: '' },
+    { date: '2026-12-28', title: '', kr: '', url: '', img: '' },
+    { date: '2026-12-30', title: '', kr: '', url: '', img: '' },
+  ];
+  const at = d => new Date(d + 'T' + String(RELEASE_HOUR).padStart(2, '0') + ':00:00+09:00');
+  const md = d => d.slice(5).replace('-', '.');
+  function renderRin() {
+    const now = new Date();
+    const out = RIN.map(r => ({ ...r, t: at(r.date), open: now >= at(r.date) && r.title }));
+    const key = out.map(r => (r.open ? 1 : 0) + (r.t > now ? 'f' : 'p')).join('');
+    const next = out.find(r => r.t > now);
+    if (key !== renderRin.key) { renderRin.key = key; drawLists(out, next); }
+    drawCountdown(now, next);
+  }
+  function drawLists(out, next) {
+    // 데뷔 표시
+    const db = out.find(r => r.debut);
+    document.getElementById('debut').innerHTML = db.open
+      ? `<div class="d">${md(db.date)}</div><div class="x">DEBUT SINGLE<br><b>${db.title}</b></div>`
+      : `<div class="d">${md(db.date)}</div><div class="x">DEBUT<br><b>COMING SOON</b></div>`;
+    // 공개된 곡 카드
+    const opened = out.filter(r => r.open);
+    document.getElementById('rinSongsLabel').style.display = opened.length ? '' : 'none';
+    document.getElementById('rinSongs').innerHTML = opened.map((r, i) => `
+      <a class="card on ${r.url ? '' : 'soon'}" href="${r.url || '#'}" target="_blank" rel="noopener">
+        <div class="art zoom"><img src="${r.img}" alt="${r.title}" loading="lazy"></div>
+        <div class="meta"><div class="no">${r.url ? md(r.date) : md(r.date) + ' · 곧 업로드'}</div><div class="t">${r.title}</div><div class="s">${r.kr}</div></div>
+      </a>`).join('');
+    // 일정표
+    document.getElementById('rinSched').innerHTML = out.map(r => `
+      <li class="${r === next ? 'next' : ''}"><span class="date">${md(r.date)}</span>
+      ${r.open ? `<span>${r.title} <span style="opacity:.55">· ${r.kr}</span></span><span class="tag">OUT NOW</span>`
+               : `<span class="hidden">COMING SOON</span><span class="tag">${r.debut ? 'DEBUT' : 'NEW'}</span>`}</li>`).join('');
+    bindZoom();
+  }
+  function drawCountdown(now, next) {
+    const cd = document.getElementById('cd');
+    if (!next) { cd.style.display = 'none'; return; }
+    const ms = next.t - now, D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60, S = Math.floor(ms / 1e3) % 60;
+    cd.innerHTML = `<span class="k">${next.debut ? 'DEBUT IN' : 'NEXT RELEASE'}</span>
+      <span class="v">${D > 0 ? D + 'd ' : ''}${String(H).padStart(2, '0')}:${String(M).padStart(2, '0')}:${String(S).padStart(2, '0')}</span>
+      <span class="n">${md(next.date)} ${RELEASE_HOUR}:00 KST</span>`;
+  }
+  function bindZoom() {
+    document.querySelectorAll('.zoom:not([data-b])').forEach(z => {
+      z.dataset.b = 1;
+      z.addEventListener('touchstart', () => z.classList.add('touch'), { passive: true });
+      ['touchend', 'touchcancel'].forEach(t => z.addEventListener(t, () => z.classList.remove('touch')));
+    });
+  }
+  renderRin(); setInterval(renderRin, 1000);
+
+</script>
+</body>
+</html>
