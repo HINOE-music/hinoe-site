@@ -127,12 +127,12 @@
     <button class="singer-card" id="card-rei" data-s="rei" aria-expanded="false">
       <div class="zoom"><img src="img/rei_profile.jpg" alt="REI"></div>
       <span class="more">+</span>
-      <div class="cap"><div class="nm">REI</div><div class="gn">CITY POP</div></div>
+      <div class="cap"><div class="nm">REI</div><div class="gn">レイ</div></div>
     </button>
     <button class="singer-card" id="card-rin" data-s="rin" aria-expanded="false">
       <div class="zoom"><img src="img/rin_profile.jpg" alt="RIN"></div>
       <span class="more">+</span>
-      <div class="cap"><div class="nm">RIN<span>.</span></div><div class="gn">J-ROCK</div></div>
+      <div class="cap"><div class="nm">RIN<span>.</span></div><div class="gn">リン</div></div>
     </button>
   </div>
 </section>
@@ -140,10 +140,9 @@
 <!-- REI 패널 -->
 <div class="panel" id="panel-rei"><div class="inner"><div class="wrap">
   <div class="intro item">
-    <div class="kana">レイ ・ REI</div>
+    <div class="kana">REI</div>
     <p class="lead" data-t="rei_lead"></p>
     <dl>
-      <dt data-t="genre"></dt><dd>80s Japanese City Pop</dd>
       <dt data-t="debut"></dt><dd>2026.12.02 「息切れのラブレター」</dd>
       <dt data-t="album"></dt><dd>1st EP 「Plastic Moon」</dd>
     </dl>
@@ -158,7 +157,7 @@
 <!-- RIN 패널 -->
 <div class="panel" id="panel-rin"><div class="inner"><div class="wrap">
   <div class="intro item">
-    <div class="kana">リン ・ RIN</div>
+    <div class="kana">RIN</div>
     <p class="lead" data-t="rin_lead"></p>
     <div class="debut" id="debut"></div>
   </div>
@@ -203,16 +202,16 @@ const RIN = [
 /* ================= 번역 ================= */
 const T = {
   ko: { hint: '가수를 눌러 보세요', genre: '장르', debut: '데뷔', album: '앨범', ep_full: 'EP 전곡 듣기',
-        rei_lead: '차가운 인상 뒤에 무언가를 숨긴 밤의 시티팝 가수. 1st EP 「Plastic Moon」은 정체를 숨긴 그녀의 하룻밤 이야기예요.',
-        rin_lead: '밤샘 다음 날 아침, 투덜대면서도 하루를 버티는 대학생. 새벽 감성의 J록으로 평범한 일상을 노래해요.',
+        rei_lead: '차가운 인상 뒤에 무언가를 숨기고 있는 밤의 가수.',
+        rin_lead: '투덜대면서도 하루하루를 버텨 내는 평범한 대학생.',
         debut_in: 'DEBUT IN', next: 'NEXT RELEASE', soon: 'COMING SOON', out: 'OUT NOW', uploading: '곧 업로드', debut_single: 'DEBUT SINGLE' },
   en: { hint: 'Tap a singer', genre: 'Genre', debut: 'Debut', album: 'Album', ep_full: 'Listen to the full EP',
-        rei_lead: 'A night city-pop singer hiding something behind her cool face. Her 1st EP "Plastic Moon" tells the story of one night she kept her true self a secret.',
-        rin_lead: 'A college student grumbling through the morning after an all-nighter. She sings everyday life in late-night J-rock.',
+        rei_lead: 'A singer of the night, hiding something behind her cool face.',
+        rin_lead: 'An ordinary college student who grumbles her way through each day.',
         debut_in: 'DEBUT IN', next: 'NEXT RELEASE', soon: 'COMING SOON', out: 'OUT NOW', uploading: 'Uploading soon', debut_single: 'DEBUT SINGLE' },
   ja: { hint: 'シンガーをタップしてください', genre: 'ジャンル', debut: 'デビュー', album: 'アルバム', ep_full: 'EPを全曲聴く',
-        rei_lead: 'クールな表情の奥に何かを隠した、夜のシティポップシンガー。1st EP「Plastic Moon」は、正体を隠した彼女の一夜の物語。',
-        rin_lead: '徹夜明けの朝、ぶつぶつ言いながらも一日を乗り切る大学生。真夜中のJロックで、ありふれた日常を歌う。',
+        rei_lead: 'クールな表情の奥に、何かを隠している夜のシンガー。',
+        rin_lead: 'ぶつぶつ言いながらも、毎日をなんとか乗り切るふつうの大学生。',
         debut_in: 'DEBUT IN', next: 'NEXT RELEASE', soon: 'COMING SOON', out: 'OUT NOW', uploading: 'まもなく公開', debut_single: 'DEBUT SINGLE' },
 };
 
