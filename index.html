@@ -194,9 +194,10 @@ const RELEASE_HOUR = 18;
 const RIN = [
   { date: '2026-12-22', title: '明日でいいや', sub: { ko: '내일 해도 되지 뭐', en: 'Tomorrow Is Fine' }, url: 'https://www.youtube.com/watch?v=OPGibdUAr4c', img: 'img/rin_ad.jpg', debut: true },
   { date: '2026-12-24', title: '眠れない夜', sub: { ko: '잠 못 드는 밤', en: 'Sleepless Night' }, url: 'https://www.youtube.com/watch?v=qIRN0QVf76E', img: 'img/rin_nn.jpg' },
-  { date: '2026-12-26', title: '' },
-  { date: '2026-12-28', title: '' },
-  { date: '2026-12-30', title: '' },
+  { date: '2026-12-25', hour: 12, title: 'ただの二十五日', sub: { ko: '그냥 25일', en: 'Just the 25th' }, url: 'https://www.youtube.com/watch?v=Zd6KKkEyGLQ', img: 'img/rin_xm.jpg' },
+  { date: '2026-12-27', title: '' },
+  { date: '2026-12-29', title: '' },
+  { date: '2026-12-31', title: '' },
 ];
 
 /* ================= 번역 ================= */
@@ -251,11 +252,11 @@ document.querySelectorAll('.singer-card').forEach(c => c.onclick = () => {
   else delete document.body.dataset.open;
 });
 
-const at = d => new Date(d + 'T' + String(RELEASE_HOUR).padStart(2, '0') + ':00:00+09:00');
+const at = (d, h = RELEASE_HOUR) => new Date(d + 'T' + String(h).padStart(2, '0') + ':00:00+09:00');
 const md = d => d.slice(5).replace('-', '.');
 function rin() {
   const now = new Date();
-  const out = RIN.map(r => ({ ...r, t: at(r.date), open: now >= at(r.date) && !!r.title }));
+  const out = RIN.map(r => ({ ...r, t: at(r.date, r.hour), open: now >= at(r.date, r.hour) && !!r.title }));
   const next = out.find(r => r.t > now);
   const db0 = out.find(r => r.debut), shown = now >= db0.t;
   const key = (shown ? 'S' : 'H') + out.map(r => (r.open ? 1 : 0) + (r.t > now ? 'f' : 'p')).join('');
@@ -281,7 +282,7 @@ function rin() {
   const cd = document.getElementById('cd');
   if (!next) { cd.style.display = 'none'; return; }
   const ms = next.t - now, D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60, S = Math.floor(ms / 1e3) % 60, p = n => String(n).padStart(2, '0');
-  cd.innerHTML = `<span class="k">${next.debut ? T[L].debut_in : T[L].next}</span><span class="v">${D > 0 ? D + 'd ' : ''}${p(H)}:${p(M)}:${p(S)}</span><span class="n">${md(next.date)} ${RELEASE_HOUR}:00 KST</span>`;
+  cd.innerHTML = `<span class="k">${next.debut ? T[L].debut_in : T[L].next}</span><span class="v">${D > 0 ? D + 'd ' : ''}${p(H)}:${p(M)}:${p(S)}</span><span class="n">${md(next.date)} ${next.hour ?? RELEASE_HOUR}:00 KST</span>`;
 }
 
 // 폰: 누르고 있는 동안 확대
